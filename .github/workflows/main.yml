@@ -15,6 +15,7 @@ jobs:
       - name: Compile Sega ROM
         run: |
           docker run --rm \
+            --user "$(id -u):$(id -g)" \
             -v "$PWD:/m68k" \
             ghcr.io/rhargreaves/docker-sgdk:v2.00
 
