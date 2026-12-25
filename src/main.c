@@ -1,5 +1,5 @@
 #include <genesis.h>
-#undef clamp
+#include "graphics_assets.h"
 
 #define BASE TILE_USER_INDEX
 #define LEVEL_WIDTH 2880
