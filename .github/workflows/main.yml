@@ -1,0 +1,26 @@
+name: Build Sega ROM
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Compile Sega ROM
+        run: |
+          docker run --rm \
+            -v "$PWD:/m68k" \
+            ghcr.io/rhargreaves/docker-sgdk:v2.00
+
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dragon-Adventure-ROM
+          path: out/rom.bin
+          if-no-files-found: error
